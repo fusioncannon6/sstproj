@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #ffffff;
+  --color-surface-soft: #f7f8fb;
+  --color-surface-muted: #eef1f6;
+  --color-hairline: #dfe4ec;
+  --color-ink: #111317;
+  --color-ink-muted: #4b5563;
+  --color-ink-subtle: #647080;
+
+  /* Fun pop accents pairing with the Matte Black SmartCarry bag */
+  --color-pop-sun: #facc15;
+  --color-pop-sun-soft: #fef9c3;
+  --color-pop-cobalt: #2563eb;
+  --color-pop-cobalt-soft: #eff6ff;
+  --color-pop-mint: #10b981;
+  --color-pop-mint-soft: #ecfdf5;
+  --color-pop-coral: #ff5c35;
+  --color-pop-coral-soft: #fff2ee;
+
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pop-card {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pop-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 6px 6px 0px #111317;
+}
+
+.pop-shadow {
+  box-shadow: 6px 6px 0px #111317;
+}
+
+.pop-shadow-sm {
+  box-shadow: 4px 4px 0px #111317;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .pop-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}

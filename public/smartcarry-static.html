@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartCarry — One bag. Zero crushed bread. Hands-free home.</title>
+    <meta
+      name="description"
+      content="SmartCarry is a lightweight box-structured grocery bag available exclusively in Matte Black, with a zip-out thermal pod, upright bottle sleeves, and stowable backpack straps."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!--
+      ============================================================
+      SMARTCARRY — STANDALONE STATIC SHOWCASE FOR GITHUB PAGES
+      ============================================================
+      HOW TO ADD YOUR IMAGES:
+      1. Put your photos in an "images/" folder beside this file:
+         - images/hero-black-bag.jpg     (4:5 portrait)
+         - images/feature-frame.jpg      (4:3 landscape)
+         - images/feature-thermal.jpg    (4:3 landscape)
+         - images/feature-bottles.jpg    (4:3 landscape)
+         - images/feature-straps.jpg     (4:3 landscape)
+         - images/interior-overhead.jpg  (16:9 wide)
+      2. Fill in CONFIG.images below with each filename.
+
+      HOW TO ADD YOUR OFFICIAL YOUTUBE VIDEO:
+      - Paste your channel link in CONFIG.youtubeChannelUrl
+      - Paste your video ID (after ?v= or /shorts/) in CONFIG.youtubeVideoId
+      ============================================================
+    -->
+    <style>
+      :root {
+        --bg: #ffffff;
+        --soft: #f7f8fb;
+        --line: #dfe4ec;
+        --ink: #111317;
+        --muted: #4b5563;
+        --subtle: #647080;
+        --sun: #facc15;
+        --sun-soft: #fef9c3;
+        --cobalt: #2563eb;
+        --cobalt-soft: #eff6ff;
+        --mint: #10b981;
+        --mint-soft: #ecfdf5;
+        --coral: #ff5c35;
+        --coral-soft: #fff2ee;
+        --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+        --font-body: "DM Sans", system-ui, sans-serif;
+        --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-body);
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3, h4 { font-family: var(--font-display); margin: 0; letter-spacing: -0.025em; text-wrap: balance; }
+      p { margin: 0; }
+      a { color: inherit; text-decoration: none; }
+      .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+      .container { max-width: 1152px; margin: 0 auto; padding: 0 24px; }
+      .pop-shadow { box-shadow: 6px 6px 0 #111317; }
+      .pop-shadow-sm { box-shadow: 4px 4px 0 #111317; }
+      .pop-card { transition: transform 180ms ease, box-shadow 180ms ease; }
+      .pop-card:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 #111317; }
+
+      header {
+        position: sticky; top: 0; z-index: 40;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid rgba(17, 19, 23, 0.12);
+      }
+      .nav-inner { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+      .brand { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; white-space: nowrap; }
+      .nav-links { display: flex; gap: 28px; font-size: 0.875rem; font-weight: 500; color: var(--muted); }
+      .nav-links a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        padding: 11px 20px; border-radius: 12px; border: 2px solid var(--ink);
+        font-size: 0.875rem; font-weight: 700; white-space: nowrap;
+        transition: transform 150ms ease;
+      }
+      .btn:hover { transform: translateY(-2px); }
+      .btn-sun { background: var(--sun); color: var(--ink); }
+      .btn-white { background: #fff; color: var(--ink); }
+
+      section { padding: 80px 0; }
+      .kicker { font-size: 0.78rem; font-weight: 600; }
+      .section-title { font-size: clamp(1.9rem, 3.2vw, 2.5rem); margin-top: 8px; }
+
+      .hero { border-bottom: 2px solid var(--ink); padding: 64px 0 80px; }
+      .hero-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 48px; align-items: stretch; }
+      .hero-copy { grid-column: span 6; display: flex; flex-direction: column; justify-content: center; }
+      .hero-media { grid-column: span 6; }
+      .hero h1 { font-size: clamp(2.4rem, 4.6vw, 4rem); line-height: 1.06; margin-top: 16px; }
+      .hero-sub { margin-top: 20px; font-size: 1.05rem; color: var(--muted); max-width: 48ch; }
+      .swatch { display: flex; align-items: center; gap: 12px; margin-top: 24px; font-size: 0.875rem; font-weight: 600; }
+      .swatch-box { width: 28px; height: 28px; border-radius: 8px; background: var(--ink); border: 2px solid var(--ink); }
+      .hero-actions { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 14px; }
+      .stats { margin-top: 40px; padding-top: 24px; border-top: 2px solid rgba(17,19,23,0.1); display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+      .stats dt { font-size: 0.75rem; color: var(--subtle); }
+      .stats dd { margin: 4px 0 0; font-family: var(--font-mono); font-size: 1.25rem; font-weight: 500; }
+      .strike { text-decoration: line-through; color: var(--subtle); }
+
+      .media-frame { border: 2px solid var(--ink); border-radius: 16px; overflow: hidden; height: 100%; }
+      .placeholder {
+        display: flex; flex-direction: column; justify-content: space-between;
+        padding: 24px; height: 100%; width: 100%;
+      }
+      .placeholder.has-img { padding: 0; }
+      .placeholder img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .r-4-5 { aspect-ratio: 4 / 5; }
+      .r-4-3 { aspect-ratio: 4 / 3; }
+      .r-16-9 { aspect-ratio: 16 / 9; }
+      .bg-sun-soft { background: var(--sun-soft); }
+      .bg-cobalt-soft { background: var(--cobalt-soft); }
+      .bg-mint-soft { background: var(--mint-soft); }
+      .bg-coral-soft { background: var(--coral-soft); }
+      .bg-black { background: var(--ink); color: #fff; }
+      .ph-top { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 11px; opacity: 0.7; }
+      .ph-title { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; margin-top: 12px; }
+      .ph-hint { font-size: 0.85rem; opacity: 0.72; margin-top: 6px; max-width: 42ch; }
+      .ph-foot { padding-top: 12px; border-top: 1px solid currentColor; opacity: 0.65; font-size: 12px; font-weight: 500; }
+
+      .pf-grid { margin-top: 48px; display: grid; grid-template-columns: repeat(12, 1fr); gap: 40px; }
+      .prob-box { grid-column: span 4; background: var(--ink); color: #fff; border: 2px solid var(--ink); border-radius: 16px; padding: 28px; align-self: start; }
+      .prob-row { padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.16); }
+      .prob-row:last-child { border-bottom: 0; padding-bottom: 0; }
+      .prob-row h3 { font-size: 1.1rem; margin-top: 6px; }
+      .prob-row p { font-size: 0.875rem; color: rgba(255,255,255,0.75); margin-top: 6px; }
+      .feat-grid { grid-column: span 8; display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+      .feat-card { border: 2px solid var(--ink); border-radius: 16px; overflow: hidden; background: #fff; display: flex; flex-direction: column; }
+      .stripe { height: 8px; width: 100%; }
+      .stripe-sun { background: var(--sun); }
+      .stripe-cobalt { background: var(--cobalt); }
+      .stripe-mint { background: var(--mint); }
+      .stripe-coral { background: var(--coral); }
+      .feat-body { border-top: 2px solid var(--ink); padding: 20px; flex: 1; }
+      .feat-body h3 { font-size: 1.2rem; margin-top: 4px; }
+      .feat-body .lead { font-size: 0.875rem; font-weight: 600; margin-top: 6px; }
+      .feat-body .desc { font-size: 0.875rem; color: var(--muted); margin-top: 8px; }
+
+      .table-wrap { margin-top: 40px; overflow-x: auto; border: 2px solid var(--ink); border-radius: 16px; }
+      table { width: 100%; min-width: 600px; border-collapse: collapse; text-align: left; font-size: 0.9rem; }
+      thead { background: var(--ink); color: #fff; }
+      th, td { padding: 16px 24px; border-bottom: 1px solid var(--line); }
+      tbody tr:last-child td { border-bottom: 0; }
+      .winner { background: var(--mint-soft); font-weight: 600; }
+      .ok { color: #065f46; font-weight: 700; }
+      .callout { margin-top: 24px; border: 2px solid var(--ink); border-radius: 16px; background: var(--sun-soft); padding: 16px 22px; font-size: 0.9rem; font-weight: 500; }
+
+      .yt-band { background: var(--cobalt); color: #fff; }
+      .yt-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 40px; align-items: center; }
+      .yt-copy { grid-column: span 5; }
+      .yt-media { grid-column: span 7; }
+      .yt-card {
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        aspect-ratio: 16 / 9; background: var(--ink); border: 2px solid var(--ink);
+        border-radius: 16px; padding: 32px; text-align: center;
+      }
+      .yt-play {
+        width: 64px; height: 64px; border-radius: 999px; background: var(--sun);
+        border: 2px solid var(--ink); color: var(--ink); font-size: 24px;
+        display: flex; align-items: center; justify-content: center; padding-left: 4px;
+      }
+      .yt-embed { aspect-ratio: 16 / 9; border: 2px solid var(--ink); border-radius: 16px; overflow: hidden; background: var(--ink); }
+      .yt-embed iframe { width: 100%; height: 100%; border: 0; }
+
+      .price-hero { text-align: center; max-width: 640px; margin: 0 auto; }
+      .price-big { font-family: var(--font-display); font-size: clamp(3.6rem, 6vw, 4.8rem); font-weight: 700; margin-top: 10px; font-variant-numeric: tabular-nums; }
+      .ladder { margin-top: 16px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; font-family: var(--font-mono); font-size: 0.875rem; }
+      .price-grid { margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+      .p-card { border: 2px solid var(--ink); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; }
+      .p-card .num { font-family: var(--font-mono); font-size: 2.3rem; margin-top: 12px; font-variant-numeric: tabular-nums; }
+      .p-card ul { margin: 24px 0 0; padding: 20px 0 0; list-style: none; border-top: 2px solid rgba(17,19,23,0.12); display: flex; flex-direction: column; gap: 8px; font-size: 0.875rem; }
+
+      .sell-grid { margin-top: 40px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+      .sell-card { border: 2px solid var(--ink); border-radius: 16px; padding: 24px; }
+      .poster {
+        margin-top: 48px; background: var(--coral); color: #fff;
+        border: 2px solid var(--ink); border-radius: 16px; padding: 40px;
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px;
+      }
+      .poster-line { font-family: var(--font-display); font-size: clamp(1.5rem, 2.8vw, 2rem); font-weight: 700; margin-top: 8px; }
+
+      footer { background: var(--ink); color: #fff; border-top: 2px solid var(--ink); padding: 48px 0; }
+      .foot-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+
+      @media (max-width: 960px) {
+        .hero-copy, .hero-media, .prob-box, .feat-grid, .yt-copy, .yt-media { grid-column: span 12; }
+        .price-grid { grid-template-columns: 1fr; }
+        .sell-grid { grid-template-columns: repeat(2, 1fr); }
+        .nav-links { display: none; }
+      }
+      @media (max-width: 600px) {
+        section { padding: 56px 0; }
+        .feat-grid, .sell-grid { grid-template-columns: 1fr; }
+        .poster { padding: 28px 24px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container nav-inner">
+        <a href="#top" class="brand">SmartCarry</a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#features">Features</a>
+          <a href="#compare">Compare</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#youtube">YouTube</a>
+        </nav>
+        <a id="nav-yt" class="btn btn-sun" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">Official YouTube</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="kicker" style="color: var(--cobalt);">One color only — classic Matte Black · First 50 Buyers Only</p>
+            <h1>One bag. Zero crushed bread. Hands-free home.</h1>
+            <p class="hero-sub">
+              A lightweight grocery upgrade made exclusively in Matte Black. Box-structured frame, zip-out thermal pod, upright bottle sleeves, and stowable backpack straps.
+            </p>
+            <div class="swatch">
+              <span class="swatch-box pop-shadow-sm" aria-hidden="true"></span>
+              <span>Matte Black <span style="font-weight:400; color:var(--subtle);">· Only available color</span></span>
+            </div>
+            <div class="hero-actions">
+              <a class="btn btn-sun pop-shadow-sm" href="#features">Explore features</a>
+              <a id="hero-yt" class="btn btn-white" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">Official YouTube</a>
+            </div>
+            <dl class="stats">
+              <div><dt>Launch price</dt><dd>₹599</dd></div>
+              <div><dt>MRP</dt><dd class="strike">₹999</dd></div>
+              <div><dt>2-Pack</dt><dd>₹1,299</dd></div>
+            </dl>
+          </div>
+          <div class="hero-media">
+            <div class="media-frame pop-shadow">
+              <div class="placeholder r-4-5 bg-sun-soft" data-slot="hero">
+                <div class="ph-top"><span>Photo placeholder</span><span>4:5 Portrait</span></div>
+                <div>
+                  <div class="ph-title">Hero Bag Photo</div>
+                  <div class="ph-hint">Close-up of the Matte Black SmartCarry bag &amp; woven logo patch.</div>
+                </div>
+                <div class="ph-foot">Matte Black SmartCarry</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" style="background: var(--soft);">
+        <div class="container">
+          <p class="kicker" style="color: var(--coral);">Why switch?</p>
+          <h2 class="section-title">Normal totes fail. SmartCarry fixes all of it.</h2>
+          <div class="pf-grid">
+            <div class="prob-box pop-shadow">
+              <p class="kicker" style="color: var(--sun);">The daily struggle</p>
+              <div class="prob-row">
+                <span class="mono" style="font-size:11px; opacity:0.6;">01</span>
+                <h3>They collapse at checkout</h3>
+                <p>No structure — bread gets squished and groceries roll everywhere.</p>
+              </div>
+              <div class="prob-row">
+                <span class="mono" style="font-size:11px; opacity:0.6;">02</span>
+                <h3>Cold mixes with dry</h3>
+                <p>Ice cream next to bread. Cold bottles sweating onto soft fruit.</p>
+              </div>
+              <div class="prob-row">
+                <span class="mono" style="font-size:11px; opacity:0.6;">03</span>
+                <h3>They kill your hands</h3>
+                <p>Thin cloth straps dig straight into palms and shoulders on every walk.</p>
+              </div>
+            </div>
+
+            <div class="feat-grid">
+              <article class="feat-card pop-card">
+                <div class="stripe stripe-sun"></div>
+                <div class="placeholder r-4-3 bg-sun-soft" data-slot="frame">
+                  <div class="ph-top"><span>Photo placeholder</span><span>4:3</span></div>
+                  <div><div class="ph-title">Standing Upright Shot</div><div class="ph-hint">Black SmartCarry standing square with groceries.</div></div>
+                  <div class="ph-foot">Matte Black SmartCarry</div>
+                </div>
+                <div class="feat-body">
+                  <span class="mono" style="font-size:11px; color:var(--subtle);">01</span>
+                  <h3>Box-Structured Frame</h3>
+                  <p class="lead">Stands upright — no collapse, ever.</p>
+                  <p class="desc">Keeps bread, eggs, and soft fruit protected all the way home.</p>
+                </div>
+              </article>
+
+              <article class="feat-card pop-card">
+                <div class="stripe stripe-cobalt"></div>
+                <div class="placeholder r-4-3 bg-cobalt-soft" data-slot="thermal">
+                  <div class="ph-top"><span>Photo placeholder</span><span>4:3</span></div>
+                  <div><div class="ph-title">Thermal Pod Close-Up</div><div class="ph-hint">Silver insulated liner holding cold milk.</div></div>
+                  <div class="ph-foot">Matte Black SmartCarry</div>
+                </div>
+                <div class="feat-body">
+                  <span class="mono" style="font-size:11px; color:var(--subtle);">02</span>
+                  <h3>Zip-Out Thermal Pod</h3>
+                  <p class="lead">Cold food stays cold, sealed, and separate.</p>
+                  <p class="desc">Isolates dairy and frozen items from dry groceries.</p>
+                </div>
+              </article>
+
+              <article class="feat-card pop-card">
+                <div class="stripe stripe-mint"></div>
+                <div class="placeholder r-4-3 bg-mint-soft" data-slot="bottles">
+                  <div class="ph-top"><span>Photo placeholder</span><span>4:3</span></div>
+                  <div><div class="ph-title">Bottle Sleeves Shot</div><div class="ph-hint">Two tall bottles standing straight inside sleeves.</div></div>
+                  <div class="ph-foot">Matte Black SmartCarry</div>
+                </div>
+                <div class="feat-body">
+                  <span class="mono" style="font-size:11px; color:var(--subtle);">03</span>
+                  <h3>Upright Bottle Sleeves</h3>
+                  <p class="lead">No rolling, no spills, bottles stay put.</p>
+                  <p class="desc">Two corner sleeves hold tall bottles straight up.</p>
+                </div>
+              </article>
+
+              <article class="feat-card pop-card">
+                <div class="stripe stripe-coral"></div>
+                <div class="placeholder r-4-3 bg-coral-soft" data-slot="straps">
+                  <div class="ph-top"><span>Photo placeholder</span><span>4:3</span></div>
+                  <div><div class="ph-title">Backpack Mode Shot</div><div class="ph-hint">Shopper wearing SmartCarry hands-free.</div></div>
+                  <div class="ph-foot">Matte Black SmartCarry</div>
+                </div>
+                <div class="feat-body">
+                  <span class="mono" style="font-size:11px; color:var(--subtle);">04</span>
+                  <h3>Stowable Backpack Straps</h3>
+                  <p class="lead">Go hands-free from checkout to doorstep.</p>
+                  <p class="desc">Carry like a tote inside, wear as a backpack walking home.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="compare">
+        <div class="container">
+          <p class="kicker" style="color: var(--mint);">Side by side</p>
+          <h2 class="section-title">Beating the competition</h2>
+          <div class="table-wrap pop-shadow">
+            <table>
+              <thead>
+                <tr><th>Option</th><th>Pros</th><th>Cons</th><th>Verdict</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Floppy Totes</strong></td><td>Cheap</td><td>Zero structure, collapses, crushes food</td><td>✕ Not enough</td></tr>
+                <tr><td><strong>Heavy Crates</strong></td><td>Structured</td><td>Bulky, heavy to walk with</td><td>✕ Too heavy</td></tr>
+                <tr><td><strong>Separate Coolers</strong></td><td>Keeps food cold</td><td>Extra bag to juggle, shoulder strain</td><td>✕ Two bags?!</td></tr>
+                <tr class="winner"><td><strong>SmartCarry</strong></td><td>All-in-one, lightweight, structured</td><td>—</td><td class="ok">✓ One bag wins</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="callout">
+            Bag inserts don't fix the real problem: you still carry a separate cooler <em>and</em> deal with shoulder strain. SmartCarry solves it in one shot.
+          </p>
+          <div style="margin-top:40px;" class="media-frame pop-shadow">
+            <div class="placeholder r-16-9 bg-black" data-slot="overhead">
+              <div class="ph-top"><span>Photo placeholder</span><span>16:9 Wide</span></div>
+              <div>
+                <div class="ph-title">Open Bag Interior</div>
+                <div class="ph-hint">Top-down photo showing the silver thermal pod, dividers, and bottle sleeves.</div>
+              </div>
+              <div class="ph-foot">Matte Black SmartCarry</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="youtube" class="yt-band">
+        <div class="container yt-grid">
+          <div class="yt-copy">
+            <p class="kicker" style="color: var(--sun);">Official SmartCarry Channel</p>
+            <h2 class="section-title" style="color:#fff;">See SmartCarry in action on YouTube</h2>
+            <p style="margin-top:16px; color:rgba(255,255,255,0.85);">
+              Watch our official clips to see the box-structured frame stay upright, the zip-out thermal pod in action, and the quick flip from tote to hands-free backpack.
+            </p>
+            <div style="margin-top:28px;">
+              <a id="section-yt" class="btn btn-sun pop-shadow-sm" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">Visit official YouTube</a>
+            </div>
+          </div>
+          <div class="yt-media" id="yt-slot">
+            <a id="card-yt" class="yt-card pop-shadow" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">
+              <div class="yt-play" aria-hidden="true">▶</div>
+              <h3 style="margin-top:20px; color:#fff; font-size:1.35rem;">Official YouTube Showcase</h3>
+              <p style="margin-top:8px; color:rgba(255,255,255,0.75); font-size:0.9rem;">SmartCarry video coming soon on our official YouTube channel.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing">
+        <div class="container">
+          <div class="price-hero">
+            <p class="kicker" style="color: var(--coral);">Launch pricing · First 50 Buyers Only</p>
+            <div class="price-big">₹599</div>
+            <p style="font-size:0.9rem; color:var(--muted); margin-top:6px;">One clean color — Matte Black.</p>
+            <div class="ladder">
+              <span class="strike">MRP ₹999</span><span>→</span>
+              <span class="strike">Regular ₹799</span><span>→</span>
+              <span class="strike">Everyday ₹699</span><span>→</span>
+              <strong style="text-decoration:underline; text-decoration-color:var(--sun); text-decoration-thickness:4px; text-underline-offset:4px;">Launch ₹599</strong>
+            </div>
+          </div>
+          <div class="price-grid">
+            <div class="p-card pop-card" style="background:var(--sun);">
+              <div>
+                <p class="kicker">Launch deal</p>
+                <h3 style="margin-top:8px; font-size:1.45rem;">Single Bag</h3>
+                <div class="num">₹599</div>
+                <p style="font-size:0.75rem; opacity:0.75; margin-top:4px;">Matte Black · MRP ₹999</p>
+              </div>
+              <ul>
+                <li>Box-structured Matte Black bag</li>
+                <li>Zip-out silver thermal pod included</li>
+                <li>Dual upright bottle sleeves</li>
+                <li>Stowable backpack straps</li>
+              </ul>
+            </div>
+            <div class="p-card pop-card" style="background:var(--mint-soft);">
+              <div>
+                <p class="kicker" style="color:#065f46;">Save ₹299</p>
+                <h3 style="margin-top:8px; font-size:1.45rem;">2-Pack Bundle</h3>
+                <div class="num">₹1,299</div>
+                <p style="font-size:0.75rem; color:var(--muted); margin-top:4px;">Two Matte Black bags</p>
+              </div>
+              <ul>
+                <li>2 × SmartCarry structured bags</li>
+                <li>2 × Zip-out thermal pods included</li>
+                <li>Split cold &amp; weekly market trips</li>
+                <li>Great for family grocery runs</li>
+              </ul>
+            </div>
+            <div class="p-card pop-card" style="background:var(--cobalt-soft);">
+              <div>
+                <p class="kicker" style="color:var(--cobalt);">Optional extra</p>
+                <h3 style="margin-top:8px; font-size:1.45rem;">Thermal Pod</h3>
+                <div class="num">₹199</div>
+                <p style="font-size:0.75rem; color:var(--muted); margin-top:4px;">Spare insulated liner</p>
+              </div>
+              <ul>
+                <li>Extra zip-out foil compartment</li>
+                <li>Keep one chilled in the fridge</li>
+                <li>Wipes clean in seconds</li>
+                <li>Fits every SmartCarry bag</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section style="background: var(--soft);">
+        <div class="container">
+          <p class="kicker" style="color: var(--cobalt);">Around your neighborhood</p>
+          <h2 class="section-title">Where to find SmartCarry</h2>
+          <div class="sell-grid">
+            <div class="sell-card pop-card bg-sun-soft"><span class="mono" style="font-size:11px; opacity:0.6;">01</span><h3 style="margin-top:8px; font-size:1.1rem;">Society Pop-Ups</h3><p style="font-size:0.875rem; opacity:0.75; margin-top:6px;">Apartment complexes — catch shoppers right at home.</p></div>
+            <div class="sell-card pop-card bg-cobalt-soft"><span class="mono" style="font-size:11px; opacity:0.6;">02</span><h3 style="margin-top:8px; font-size:1.1rem;">Kirana &amp; Supermarket Tie-Ups</h3><p style="font-size:0.875rem; opacity:0.75; margin-top:6px;">Right at the checkout where floppy totes give up.</p></div>
+            <div class="sell-card pop-card bg-mint-soft"><span class="mono" style="font-size:11px; opacity:0.6;">03</span><h3 style="margin-top:8px; font-size:1.1rem;">WhatsApp &amp; Instagram</h3><p style="font-size:0.875rem; opacity:0.75; margin-top:6px;">Fast, direct updates straight from our launch team.</p></div>
+            <div class="sell-card pop-card bg-coral-soft"><span class="mono" style="font-size:11px; opacity:0.6;">04</span><h3 style="margin-top:8px; font-size:1.1rem;">Give ₹100, Get ₹100</h3><p style="font-size:0.875rem; opacity:0.75; margin-top:6px;">Share SmartCarry with a neighbor and both save ₹100.</p></div>
+          </div>
+
+          <div class="poster pop-shadow">
+            <div>
+              <p class="kicker" style="color: var(--sun);">Matte Black · SmartCarry</p>
+              <p class="poster-line">“Upgrade your ₹150 tote before your next milk run.”</p>
+            </div>
+            <a id="poster-yt" class="btn btn-white" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">Official YouTube</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container foot-inner">
+        <div>
+          <p class="brand">SmartCarry</p>
+          <p style="font-size:0.875rem; color:rgba(255,255,255,0.7); margin-top:4px;">One bag. Zero crushed bread. Hands-free home. · Available in Matte Black.</p>
+        </div>
+        <a id="foot-yt" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" style="font-size:0.875rem; font-weight:700; color:var(--sun);">Official YouTube Channel</a>
+      </div>
+    </footer>
+
+    <script>
+      const CONFIG = {
+        youtubeChannelUrl: "https://www.youtube.com/",
+        youtubeVideoId: "", // Paste ID only, e.g. "dQw4w9WgXcQ"
+        images: {
+          hero: "assets/aistudio/Gemini_Generated_Image_b206f84f4c76be01_eae8dca3.png",
+          frame: "assets/aistudio/Gemini_Generated_Image_02e2628ecf3d6879_0ca24206.png",
+          thermal: "assets/aistudio/Gemini_Generated_Image_8f94bad490513461_0780c6d5.png",
+          bottles: "assets/aistudio/Gemini_Generated_Image_c12e9d1a241d6046_3d506be5.png",
+          straps: "assets/aistudio/Gemini_Generated_Image_f9d3429b43650d74_aee4ecb8.png",
+          overhead: "assets/aistudio/Gemini_Generated_Image_9647693eda54bfd8_92ebc019.png"
+        }
+      };
+
+      ["nav-yt", "hero-yt", "section-yt", "card-yt", "poster-yt", "foot-yt"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.href = CONFIG.youtubeChannelUrl;
+      });
+
+      Object.entries(CONFIG.images).forEach(([slot, src]) => {
+        if (!src) return;
+        const el = document.querySelector(`[data-slot="${slot}"]`);
+        if (el) {
+          el.classList.add("has-img");
+          el.innerHTML = `<img src="${src}" alt="Matte Black SmartCarry ${slot}" />`;
+        }
+      });
+
+      if (CONFIG.youtubeVideoId.trim()) {
+        document.getElementById("yt-slot").innerHTML =
+          `<div class="yt-embed pop-shadow"><iframe src="https://www.youtube-nocookie.com/embed/${CONFIG.youtubeVideoId}?rel=0" title="Official SmartCarry YouTube Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
+      }
+    </script>
+  </body>
+</html>

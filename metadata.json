@@ -1,0 +1,6 @@
+{
+  "name": "SmartCarry",
+  "description": "One bag. Zero crushed bread. Hands-free home. Static product launch page with swap-ready image placeholders and YouTube video plan for GitHub Pages.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
