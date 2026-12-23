@@ -4,6 +4,7 @@ import { SITE_CONFIG } from '../config/siteConfig';
 
 const NAV_LINKS = [
   { href: '#features', label: 'Features' },
+  { href: '#specs', label: 'Specs' },
   { href: '#compare', label: 'Compare' },
   { href: '#pricing', label: 'Pricing' },
   { href: '#youtube', label: 'YouTube' },

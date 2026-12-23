@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { ArrowDown, Check, ExternalLink, X } from 'lucide-react';
 import {
   COMPARISON_ROWS,
@@ -11,6 +12,8 @@ import {
 } from './config/siteConfig';
 import { ImagePlaceholder } from './components/ImagePlaceholder';
 import { Navbar } from './components/Navbar';
+import { PitchDeck } from './components/PitchDeck';
+import { SpecsSection } from './components/SpecsSection';
 import { VideoSection } from './components/VideoSection';
 
 const ACCENT_BAR: Record<PopTone, string> = {
@@ -29,7 +32,35 @@ const CHANNEL_SURFACE: Record<PopTone, string> = {
   black: 'bg-ink text-white',
 };
 
+function isPitchRoute(): boolean {
+  const hash = window.location.hash.toLowerCase();
+  const params = new URLSearchParams(window.location.search);
+  return hash === '#/pitch' || hash === '#pitch' || params.has('pitch');
+}
+
 export default function App() {
+  const [showPitch, setShowPitch] = useState<boolean>(() => isPitchRoute());
+
+  useEffect(() => {
+    const onRouteChange = () => setShowPitch(isPitchRoute());
+    window.addEventListener('hashchange', onRouteChange);
+    window.addEventListener('popstate', onRouteChange);
+    return () => {
+      window.removeEventListener('hashchange', onRouteChange);
+      window.removeEventListener('popstate', onRouteChange);
+    };
+  }, []);
+
+  const exitPitchToMain = () => {
+    window.history.replaceState(null, '', window.location.pathname);
+    setShowPitch(false);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  };
+
+  if (showPitch) {
+    return <PitchDeck onExit={exitPitchToMain} />;
+  }
+
   return (
     <div id="top" className="min-h-screen bg-canvas text-ink">
       <Navbar />
@@ -172,6 +203,9 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        {/* Dimensions, Materials, Manufacturing Cost & Premium Build */}
+        <SpecsSection />
 
         {/* Beating the Competition */}
         <section id="compare" className="bg-white py-20 sm:py-24">

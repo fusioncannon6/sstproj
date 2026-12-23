@@ -279,3 +279,82 @@ export const PRICE_LADDER = [
   { label: 'Everyday', amount: 699, strike: true },
   { label: 'Launch', amount: 599, strike: false },
 ];
+
+export const DIMENSIONS = [
+  { label: 'Outer size (W × D × H)', value: '42 × 24 × 33 cm', note: '~33 L total volume' },
+  { label: 'Zip-out thermal pod', value: '14 × 20 × 26 cm', note: '~7 L insulated cold bay' },
+  { label: 'Center dry bay', value: '19 × 22 × 31 cm', note: 'Fits upright bread loaf' },
+  { label: 'Bottle sleeves (×2)', value: '9.5 cm Ø × 22 cm', note: 'Up to 1 L tall bottles' },
+  { label: 'Empty weight', value: '680 g', note: 'Lighter than plastic crates' },
+  { label: 'Max carry load', value: '12 kg', note: 'Folded flat: ~7 cm deep' },
+];
+
+export const MATERIALS = [
+  {
+    part: 'Outer shell',
+    metric: '600D',
+    material: 'Coated polyester',
+    why: 'Water-resistant. Wipe-clean. Scuff-proof.',
+    tone: 'sun' as PopTone,
+  },
+  {
+    part: 'Rigid frame',
+    metric: '2.5 mm',
+    material: 'PP honey-board',
+    why: 'Stands square. Zero sag ever.',
+    tone: 'mint' as PopTone,
+  },
+  {
+    part: 'Thermal pod',
+    metric: '5 mm',
+    material: 'EPE + PEVA foil',
+    why: 'Locks cold in for 2–3 hrs.',
+    tone: 'cobalt' as PopTone,
+  },
+  {
+    part: 'Load straps',
+    metric: '38 mm',
+    material: 'Seatbelt webbing',
+    why: 'Box-X stitched for 12 kg.',
+    tone: 'coral' as PopTone,
+  },
+];
+
+export const COST_BREAKDOWN = [
+  { item: '600D outer fabric, lining & Matte Black webbing', cost: 95 },
+  { item: 'Zip-out PEVA foil thermal pod (5 mm EPE foam)', cost: 58 },
+  { item: 'Stitching, box-X bar-tacks & QC labor', cost: 55 },
+  { item: '2.5 mm PP rigid frame & reinforced base board', cost: 48 },
+  { item: '#8 zippers, sliders, buckles & padded straps', cost: 44 },
+  { item: 'Woven SmartCarry patch, polybag & local freight', cost: 35 },
+];
+
+export const UNIT_ECONOMICS = {
+  totalCost: 335,
+  batchNote: 'Estimated unit cost at a 500-bag batch in India',
+  tiers: [
+    { label: 'Launch Deal', price: 599, margin: 264, pct: '44.1%' },
+    { label: 'Everyday', price: 699, margin: 364, pct: '52.1%' },
+    { label: 'Regular', price: 799, margin: 464, pct: '58.1%' },
+  ],
+};
+
+export const PREMIUM_POINTS = [
+  {
+    title: 'Box-X reinforced stitching',
+    description: 'Every handle and backpack strap anchor gets cross-box stitching built for 12 kg loads.',
+  },
+  {
+    title: 'Zero-sag internal boards',
+    description: 'Even when half full, hidden PP panels keep bread and eggs upright instead of collapsing.',
+  },
+  {
+    title: 'Wipe-clean inside & out',
+    description: 'Water-resistant 600D exterior and heat-sealed foil liner clean up in seconds with a damp cloth.',
+  },
+  {
+    title: 'Made to replace 500+ bags',
+    description: 'Reusable Matte Black construction built for years of grocery runs, not one trip home.',
+  },
+];
+
