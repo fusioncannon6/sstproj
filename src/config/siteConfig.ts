@@ -53,7 +53,7 @@ export const SITE_CONFIG = {
   posterLine: 'Upgrade your ₹150 tote before your next milk run.',
 
   // Paste your real official YouTube links here before publishing to GitHub Pages
-  youtubeChannelUrl: 'https://www.youtube.com/',
+  youtubeChannelUrl: 'https://www.youtube.com/@smartcarryofficial',
   /**
    * Paste only your official YouTube video ID here
    * Example: from https://www.youtube.com/watch?v=ABC123xyz -> 'ABC123xyz'
