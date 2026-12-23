@@ -61,6 +61,11 @@ export const SITE_CONFIG = {
    */
   youtubeVideoId: '',
 
+  team: {
+    school: 'Cyboard School, 9A',
+    members: ['Subhash', 'Atira', 'Hitanshi', 'Aditya', 'Rehan', 'Vishakhan'],
+  },
+
   pricing: {
     mrp: 999,
     regular: 799,

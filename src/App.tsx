@@ -403,24 +403,35 @@ export default function App() {
 
       {/* Clean Customer Footer */}
       <footer className="border-t-2 border-ink bg-ink py-12 text-white">
-        <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 sm:px-8 md:flex-row md:items-center md:justify-between">
-          <div>
-            <p className="font-display text-xl font-bold tracking-tight text-white">
-              {SITE_CONFIG.brandName}
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+            <div>
+              <p className="font-display text-xl font-bold tracking-tight text-white">
+                {SITE_CONFIG.brandName}
+              </p>
+              <p className="mt-1 text-sm text-white/70">
+                {SITE_CONFIG.tagline} · Available in Matte Black.
+              </p>
+            </div>
+            <a
+              href={SITE_CONFIG.youtubeChannelUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-pop-sun hover:underline whitespace-nowrap"
+            >
+              Official YouTube Channel
+              <ExternalLink className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+
+          <div className="mt-8 flex flex-col gap-1.5 border-t border-white/15 pt-6 text-sm sm:flex-row sm:items-center sm:justify-between">
+            <p className="font-medium text-white/90">
+              Created by {SITE_CONFIG.team.school}
             </p>
-            <p className="mt-1 text-sm text-white/70">
-              {SITE_CONFIG.tagline} · Available in Matte Black.
+            <p className="text-white/70">
+              {SITE_CONFIG.team.members.join(' · ')}
             </p>
           </div>
-          <a
-            href={SITE_CONFIG.youtubeChannelUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-pop-sun hover:underline whitespace-nowrap"
-          >
-            Official YouTube Channel
-            <ExternalLink className="h-4 w-4" aria-hidden="true" />
-          </a>
         </div>
       </footer>
     </div>
